@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1e1e1e;
+      color: #fff;
+      padding: 16px;
+    }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #333;
+    }
+    
+    .logo {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .logo svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff;
+    }
+    
+    .title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      background: #2d2d2d;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+    
+    .status-dot.active {
+      background: #10b981;
+    }
+    
+    .status-text {
+      color: #888;
+    }
+    
+    .toggle-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    
+    .toggle-btn.activate {
+      background: #3b82f6;
+      color: #fff;
+    }
+    
+    .toggle-btn.activate:hover {
+      background: #2563eb;
+    }
+    
+    .toggle-btn.deactivate {
+      background: #374151;
+      color: #fff;
+    }
+    
+    .toggle-btn.deactivate:hover {
+      background: #4b5563;
+    }
+    
+    .instructions {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #333;
+      font-size: 12px;
+      color: #888;
+      line-height: 1.5;
+    }
+    
+    .instructions strong {
+      color: #10b981;
+      display: block;
+      margin-bottom: 6px;
+    }
+    
+    .instructions ul {
+      padding-left: 16px;
+    }
+    
+    .instructions li {
+      margin-bottom: 4px;
+    }
+    
+    .shortcut {
+      background: #2d2d2d;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: monospace;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 3h18v18H3V3zm2 2v14h14V5H5zm2 2h10v2H7V7zm0 4h10v2H7v-2zm0 4h6v2H7v-2z"/>
+      </svg>
+    </div>
+    <span class="title">Element Mover</span>
+  </div>
+  
+  <div class="status">
+    <div class="status-dot" id="statusDot"></div>
+    <span class="status-text" id="statusText">Inactive</span>
+  </div>
+  
+  <button class="toggle-btn activate" id="toggleBtn">Activate</button>
+  
+  <div class="instructions">
+    <strong>How to use:</strong>
+    <ul>
+      <li>Click any element to select it</li>
+      <li>Drag selected element to move</li>
+      <li>Use <span class="shortcut">Arrow keys</span> to nudge</li>
+      <li>Hold <span class="shortcut">Shift</span> for 10px steps</li>
+      <li>Press <span class="shortcut">Esc</span> to deselect</li>
+      <li>Use panel buttons to copy/reset</li>
+    </ul>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
